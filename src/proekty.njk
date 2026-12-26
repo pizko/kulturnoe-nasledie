@@ -1,0 +1,11 @@
+---
+layout: base.njk
+permalink: /proekty/
+title: Проекты и фестивали | Культурное наследие
+description: "Все фестивали организации: «Культурное наследие России», «Зимние узоры», «Хрустальная звезда», «Парус успеха» и другие."
+crumb: Проекты
+---
+{% include "crumbs.njk" %}
+<h1 class="page-h">Проекты</h1>
+<section class="nt"><div><h2>Наследники талантов</h2><p>Международный хореографический фестиваль-конкурс со своим календарём, жюри и правилами.</p><a class="link" href="/naslednikitalantov/">О конкурсе</a></div><figure>{% pic "belye", "Танцовщицы в белых костюмах кружатся на сцене «Наследников талантов»", "(min-width: 900px) 50vw, 100vw", "eager" %}</figure></section>
+<ul class="projects">{% for p in projects %}<li id="{{ p.id }}"><figure>{% pic p.photo, "Выступление на фестивале «" + p.name + "»", "(min-width: 900px) 40vw, 90vw" %}</figure><div><h2>{{ p.name }}</h2><p>{{ p.text }}</p><ul>{% for e in p.events %}<li><a href="/novosti/view/{{ e.slug }}/">{{ e.when }}{% if e.city %}, {{ e.city }}{% endif %}</a></li>{% endfor %}</ul></div></li>{% endfor %}</ul>

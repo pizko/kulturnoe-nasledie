@@ -1,0 +1,6 @@
+<footer class="foot">
+  <p class="foot-name">Культурное<br>наследие</p>
+  <nav aria-label="В подвале">{% for n in site.nav %}<a href="{{ n[0] }}">{{ n[1] }}</a>{% endfor %}<a href="/naslednikitalantov/">Наследники талантов</a></nav>
+  <div><p><a href="tel:{{ site.tel }}">{{ site.phone }}</a></p><p><a href="{{ site.vk }}" rel="noopener">ВКонтакте</a></p></div>
+  <p class="foot-legal">АНО ДПО «Центр развития танцевальных способностей и творческого потенциала детей и юношества „Культурное наследие“». ОГРН 1185000002021, ИНН 5040155747. 140101, Московская область, г. Раменское, ул. Рабочая, 20, оф. 1</p>
+</footer>

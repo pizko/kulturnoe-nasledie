@@ -1,0 +1,6 @@
+﻿Старый адрес,Новый адрес,Код,Причина
+/novosti /kontakty /naslednikitalantov /user/agreement,тот же адрес со слешем,301,Единый вид адресов
+/novosti/view/*,тот же адрес со слешем,301,Адреса 25 событий сохранены
+/novosti/p/1–4,/novosti/,301,Летопись теперь на одной странице
+/f/polozhenie_konkursa.pdf,/assets/docs/polozhenie_konkursa.pdf,301,Архивная редакция
+/f/dogovor_vneseniya_…pdf,/assets/docs/dogovor_vneseniya_…pdf,301,Архивная редакция

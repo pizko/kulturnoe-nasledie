@@ -1,0 +1,6 @@
+<div class="thread" aria-hidden="true"><i></i></div>
+<header class="top">
+  <a class="logo" href="/">Культурное наследие</a>
+  <nav class="nav" aria-label="Основная">{% for n in site.nav %}<a href="{{ n[0] }}"{% if page.url == n[0] %} aria-current="page"{% endif %}>{{ n[1] }}</a>{% endfor %}</nav>
+  <details class="menu"><summary>Меню</summary><nav aria-label="Мобильная">{% for n in site.nav %}<a href="{{ n[0] }}">{{ n[1] }}</a>{% endfor %}</nav></details>
+</header>

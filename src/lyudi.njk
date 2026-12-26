@@ -1,0 +1,11 @@
+---
+layout: base.njk
+permalink: /lyudi/
+title: Люди и эксперты фестивалей | Культурное наследие
+description: "Хореографы, вокалисты и педагоги, которые работали в жюри фестивалей «Культурного наследия». Биографии экспертов."
+crumb: Люди
+---
+{% include "crumbs.njk" %}
+<h1 class="page-h">Люди</h1>
+<div class="read"><p class="big">Артисты и педагоги, которые в разные годы судили наши фестивали.</p><p>Состав жюри каждого события объявляют отдельно.</p></div>
+<ul class="bios">{% for p in people %}<li id="{{ p.img }}" itemscope itemtype="https://schema.org/Person">{% pic p.img, p.name, "(min-width: 900px) 220px, 38vw" %}<div><h2 itemprop="name">{{ p.name }}</h2><p itemprop="description">{{ p.bio }}</p></div></li>{% endfor %}</ul>

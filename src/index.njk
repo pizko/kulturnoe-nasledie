@@ -1,0 +1,50 @@
+---
+layout: base.njk
+title: АНО ДПО «Культурное наследие» — проекты и документы
+description: "Фестивали и творческие проекты организации «Культурное наследие». Летопись, документы для участников и контакты для сотрудничества."
+bodyClass: home
+scripts: [index.js]
+---
+<section class="spread" itemscope itemtype="https://schema.org/Organization">
+  <meta itemprop="url" content="{{ '/' | abs }}"><meta itemprop="telephone" content="{{ site.phone }}"><meta itemprop="taxID" content="5040155747">
+  <div class="spread-text">
+    <p class="org">АНО ДПО</p>
+    <h1 itemprop="name"><span>Культурное <br>наследие</span></h1>
+    <p class="spread-lead">Творческие проекты, фестивали и конкурсы для артистов и педагогов.</p>
+    <div class="acts"><a class="btn" href="/proekty/">Смотреть проекты</a><a class="link" href="/kontakty/">Связаться с организацией</a></div>
+  </div>
+  <figure class="spread-pic">{% pic "hero", "Танцовщицы в белом сидят в кругу на тёмной сцене, руки подняты", "(min-width: 900px) 60vw, 100vw", "eager" %}</figure>
+</section>
+
+<section class="about">
+  <h2>Собираем сцену, зал и&nbsp;жюри. Остальное делают артисты.</h2>
+  <div><p>Организация проводит многожанровые фестивали и хореографические конкурсы для детских и молодёжных коллективов. На одну сцену выходят танцоры, вокалисты и музыканты, а награждают их сразу после своего блока.</p><p><a class="link" href="/ob-organizacii/">Об организации</a></p></div>
+</section>
+
+<section class="index" data-index>
+  <div class="index-pics" aria-hidden="true">{% for p in projects %}<div data-pic="{{ p.id }}"{% if loop.first %} class="is-on"{% endif %}>{% pic p.photo, "", "(min-width: 900px) 40vw, 1px" %}</div>{% endfor %}</div>
+  <div><h2>Указатель проектов</h2>
+  <ul><li><a class="index-main" href="/naslednikitalantov/">Наследники талантов</a></li>{% for p in projects %}<li><a href="/proekty/#{{ p.id }}" data-project="{{ p.id }}" data-goal="project_open" data-goal-id="{{ p.id }}">{{ p.name }}</a></li>{% endfor %}</ul></div>
+</section>
+
+<section class="map" data-map>
+  <div class="map-text"><h2>Нить тянется от&nbsp;Балтики до&nbsp;Чёрного моря</h2><p>Десять городов, где с 2021 по 2025 год проходили наши фестивали. Порядок стежков — порядок событий.</p><p class="map-more">На маленьком экране подписаны не все точки: рядом с Москвой ещё Звенигород, Удельная и Кратово.</p></div>
+  <svg viewBox="-110 0 1200 {{ route.h }}" role="img" aria-label="Города фестивалей: {% for p in route.pts %}{{ p.name }}{% if not loop.last %}, {% endif %}{% endfor %}">
+    <path class="map-ghost" d="{{ route.d }}"/><path class="map-line" pathLength="1" d="{{ route.d }}"/>
+    {% for p in route.pts %}<g class="map-pt map-{{ p.side }}{% if p.name in ["Звенигород","Удельная","Кратово"] %} map-minor{% endif %}"><circle cx="{{ p.x }}" cy="{{ p.y }}" r="8"/><text x="{{ p.x + (18 if p.side == 'r' else (-18 if p.side == 'l' else 0)) }}" y="{{ p.y + (-20 if p.side == 't' else 9) }}">{{ p.name }}</text></g>{% endfor %}
+  </svg>
+</section>
+
+{% set ac = chronicle | find("slug", "letnyaya-tvorcheskaya-akademiya-iskusstv") %}
+<section class="camp">
+  <div class="camp-text"><h2>Лето, в&nbsp;котором репетируют под&nbsp;соснами</h2><p>В июле 2024 года Летняя творческая академия искусств на две недели заняла санаторий «Кратово». Репетиции, концерты, игры и вечерний костёр.</p><a class="link" href="/novosti/view/{{ ac.slug }}/">Смотреть фотографии</a></div>
+  {% for k in ac.photos | limit(4) %}<figure class="camp-{{ loop.index }}">{% pic k, "Летняя творческая академия, Кратово, 2024", "(min-width: 900px) 40vw, 90vw" %}</figure>{% endfor %}
+</section>
+
+<section class="people"><h2>Те, кто судит и&nbsp;учит</h2>
+  <ul>{% for p in people | limit(4) %}<li><a href="/lyudi/#{{ p.img }}">{% pic p.img, p.name, "(min-width: 900px) 20vw, 45vw" %}<b>{{ p.name }}</b></a></li>{% endfor %}</ul>
+  <p><a class="link" href="/lyudi/">Все эксперты</a></p></section>
+
+<section class="last"><h2>Из летописи</h2><ol>{% for c in chronicle | limit(5) %}{% include "entry.njk" %}{% endfor %}</ol><p><a class="link" href="/novosti/">Вся летопись с 2021 года</a></p></section>
+
+<section class="papers"><h2>Документы под&nbsp;рукой</h2><div><p>Положение, оферта и политика обработки данных собраны на одной странице. Архивные редакции отмечены.</p><a class="btn btn-light" href="/dokumenty/">Открыть документы</a></div></section>

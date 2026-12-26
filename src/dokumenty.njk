@@ -1,0 +1,11 @@
+---
+layout: base.njk
+permalink: /dokumenty/
+title: Положения и договоры для участников | Культурное наследие
+description: "Положение о конкурсах, публичная оферта и политика обработки данных АНО ДПО «Культурное наследие» в PDF."
+crumb: Документы
+---
+{% include "crumbs.njk" %}
+<h1 class="page-h">Документы</h1>
+{% for g in docs %}<section class="docs"><h2>{{ g.group }}</h2><ul>{% for d in g.items %}<li itemscope itemtype="https://schema.org/DigitalDocument"><div><h3 itemprop="name">{{ d.name }}</h3><p>{{ d.state }}. {{ d.info }}</p></div><p class="docs-act"><a itemprop="url" href="/assets/docs/{{ d.file }}" data-goal="document_open">Открыть<span class="vh">: {{ d.name }}</span></a><a href="/assets/docs/{{ d.file }}" download data-goal="document_download">Скачать<span class="vh">: {{ d.name }}</span></a></p></li>{% endfor %}</ul></section>{% endfor %}
+<div class="read"><p class="note">Положение ближайшего конкурса лежит на странице события в <a href="{{ site.contest }}" rel="noopener">календаре «Наследников талантов»</a>.</p></div>

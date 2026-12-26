@@ -1,0 +1,16 @@
+---js
+{
+  layout: "base.njk", pagination: { data: "chronicle", size: 1, alias: "c" }, permalink: "/novosti/view/{{ c.slug }}/", parent: ["/novosti/", "Летопись"],
+  eleventyComputed: { title: "{{ c.title }}{% if c.city %}, {{ c.city }}{% endif %}, {{ c.when }} | Культурное наследие", description: "{% if c.photos.length %}Фотографии и рассказ: {% else %}О событии: {% endif %}{{ c.title }}, {{ c.when }}{% if c.city %}, {{ c.city }}{% endif %}{% if c.venue %}, {{ c.venue }}{% endif %}. Летопись «Культурного наследия».", crumb: "{{ c.title }}, {{ c.when }}" }
+}
+---
+{% include "crumbs.njk" %}
+<article itemscope itemtype="https://schema.org/Article"><meta itemprop="author" content="Культурное наследие">
+<h1 class="page-h page-h-s" itemprop="headline">{{ c.title }}</h1>
+<dl class="meta"><div><dt>Когда</dt><dd>{{ c.when }}</dd></div>{% if c.city %}<div><dt>Где</dt><dd>{{ c.city }}{% if c.venue %}, {{ c.venue }}{% endif %}</dd></div>{% endif %}</dl>
+{% if c.text.length %}<div class="read" itemprop="articleBody">{% for p in c.text %}<p>{{ p }}</p>{% endfor %}</div>{% endif %}
+{% if c.photos.length %}<div class="plates plates-{{ 'big' if images[c.photos[0]].w > 700 else 'small' }}">{% for k in c.photos %}<figure{% if images[k].h > images[k].w %} class="tall"{% endif %}>{% pic k, c.title + ", " + c.when + ", кадр " + loop.index, "(min-width: 900px) 50vw, 100vw", "eager" if loop.first else "" %}</figure>{% endfor %}</div>
+{% elif c.poster %}<figure class="poster">{% pic c.poster, "Афиша фестиваля «" + c.name + "»", "(min-width: 900px) 40vw, 90vw", "eager" %}</figure>
+{% else %}<div class="read"><p class="note">Фотографий этого события в архиве пока нет. Если у вас сохранились снимки, <a href="/kontakty/">напишите нам</a>.</p></div>{% endif %}
+</article>
+<p class="back"><a class="link" href="/novosti/#y{{ c.year }}">Все события {{ c.year }} года</a></p>
